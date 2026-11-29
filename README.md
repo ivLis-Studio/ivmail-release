@@ -26,6 +26,8 @@ xcrun simctl install booted ./ivMail.app
 xcrun simctl launch booted studio.ivlis.ivmail
 ```
 
+Windows와 macOS는 실행 중 새 릴리즈를 확인합니다. Windows는 알림에서 다운로드와 설치를 시작할 수 있습니다. macOS가 설치 요건을 충족하면 같은 방식으로 업데이트할 수 있습니다. 미리보기 릴리즈는 다운로드 페이지에서 설치하세요.
+
 ### Docker로 서버 설치
 
 Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. 빌드된 ivMail 이미지와 PostgreSQL 17을 사용합니다.
@@ -69,6 +71,17 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
 - **업데이트**할 때는 `.env`와 PostgreSQL 볼륨을 백업하고, 새 릴리즈의 이미지와 `compose.yaml`을 받아 같은 폴더에서 `docker compose up -d --wait`를 실행하세요. 기존 `IVMAIL_ENCRYPTION_KEY`를 유지해야 저장된 메일 계정 정보를 계속 사용할 수 있습니다.
 - 릴리즈의 `SHA256SUMS.txt`에서 파일 해시를 확인할 수 있습니다.
 
+### 메일 API
+
+서버와 앱을 0.4.1 이상으로 업데이트하고 **설정 → API 키**에서 키를 발급하세요. 키마다 목록 조회, 본문 읽기, 발송 권한을 조합하고, 모든 메일이나 선택한 계정·대화·개별 메일로 범위를 제한할 수 있습니다. 발급한 키는 그 자리에서 한 번만 표시됩니다. 설정에서 권한과 범위를 바꾸거나 키를 폐기할 수 있습니다.
+
+```sh
+curl -fsS -H "Authorization: Bearer ${IVMAIL_API_KEY:?Set IVMAIL_API_KEY}" \
+  "https://mail.example.com/api/v1/mail/messages?limit=25"
+```
+
+기본 주소는 `https://mail.example.com/api/v1`입니다. 개별 메일 범위의 키는 `/mail/messages`에서 선택한 메일을 조회합니다. 선택한 대화 또는 개별 메일로 범위를 제한한 발송 키는 해당 메일에 답장할 수 있습니다. [전체 요청 경로와 발송 예시](#mail-api)
+
 ## English
 
 ivMail is a native email client that syncs your mail across devices. You can run the sync server on your own machine.
@@ -92,6 +105,8 @@ To use the simulator build, unzip it and boot an iOS 17 or later simulator in Xc
 xcrun simctl install booted ./ivMail.app
 xcrun simctl launch booted studio.ivlis.ivmail
 ```
+
+Windows and macOS check for new releases while open. On Windows, you can start the update from the in-app notification. macOS can install Developer ID–signed, notarized updates from the notification. Install preview releases from the download page.
 
 ### Install the server with Docker
 
@@ -135,3 +150,34 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
 - **IMAP and SMTP.** Add an account in ivMail using the server information provided by your email service. Some providers require an app password.
 - **Updates.** Back up `.env` and the PostgreSQL volume. Load the new release image, replace `compose.yaml`, then run `docker compose up -d --wait` from the same directory. Keep the existing `IVMAIL_ENCRYPTION_KEY` so the server can continue to read stored mail credentials.
 - Use the release's `SHA256SUMS.txt` to verify downloads.
+
+### Mail API
+
+With app and server 0.4.1 or later, open **Settings → API Keys** to create a key. Each key has independent list, read and send permissions. Its scope can cover all your mail, selected accounts, selected conversations or individual messages. Copy the key when it is issued. You can edit its permissions and scope or revoke it in Settings.
+
+Use `Authorization: Bearer <key>` over HTTPS. The base path is `/api/v1`.
+
+| Method and path | Permission |
+| --- | --- |
+| `GET /mail/accounts` | List |
+| `GET /mail/conversations?view=all&limit=50` | List |
+| `GET /mail/conversations/{id}` | Read |
+| `GET /mail/messages?limit=50` | List |
+| `GET /mail/messages/{id}` | Read |
+| `GET /mail/messages/{id}/body` | Read |
+| `POST /mail/send` | Send |
+| `GET /mail/send/{id}` | Send |
+
+Conversation endpoints are unavailable with individual-message scope. Use the message endpoints for that scope. For listing, pass the returned `next_cursor` as `cursor` to read the next page. Use an account ID and message fields to send a new message. Use a fresh UUID per send and reuse it with the same payload after a retry to avoid a duplicate send.
+
+```json
+{
+  "id": "3ea192c2-4934-47e4-b959-57073458d537",
+  "account_id": "b5c0c33f-0894-4276-8cbb-ad6a78e77971",
+  "to": [{"email": "recipient@example.test"}],
+  "subject": "Hello",
+  "text": "Message text"
+}
+```
+
+With a key scoped to selected conversations or messages, send a reply with `id`, `reply_to_message_id` and `text` or `html`. The server derives the account, recipient and subject. An accepted send returns `202` with the queued operation. Use its ID to check delivery status.
