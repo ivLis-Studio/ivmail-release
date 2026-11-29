@@ -74,6 +74,7 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
 ### 메일 읽기와 기기 연결
 
 - 0.4.3 이상에서는 검색창에서 정확한 문구, 제목, 발신자, 읽지 않음, 첨부 파일 조건을 조합할 수 있습니다. 예를 들어 `subject:"월간 보고서" has:attachment`를 검색할 수 있습니다.
+- 0.4.9 이상에서는 열린 메일의 **메일 본문에서 찾기**에서 일치하는 구절로 이동할 수 있습니다. Mac은 `⌘F`, Windows는 `Ctrl+F`로 엽니다. 본문 찾기는 기기 안에서 실행됩니다.
 - **번역**을 실행하면 원본 메일의 표와 서식을 유지한 채 번역된 텍스트가 순서대로 표시됩니다. 서식을 유지하는 번역과 발신 도메인 아이콘에는 ivMail 서버 0.4.2 이상이 필요합니다.
 - **외부 이미지**는 한 번만, 해당 발신 주소, 해당 발신 도메인으로 범위를 정해 허용할 수 있습니다. 저장한 규칙은 읽기 설정에서 수정할 수 있습니다.
 - **다른 기기로 연결**에서 표시된 QR을 같은 서버에 로그인된 폰으로 스캔하면 승인 화면을 열 수 있습니다. 카메라에서 링크 열기를 고른 뒤 기기 정보를 확인하고 승인하세요.
@@ -161,6 +162,7 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
 ### Reading mail and pairing a device
 
 - In 0.4.3 and later, combine exact phrases, subject, sender, unread and attachment filters. For example, `subject:"monthly report" has:attachment`.
+- In 0.4.9 and later, use **Find in Message** to jump between matching phrases in an open email. Press `⌘F` on Mac or `Ctrl+F` on Windows. Find runs on your device.
 - **Translate** keeps the original tables and formatting while replacing translated passages as they finish. Formatted translation and sender-domain icons require ivMail server 0.4.2 or later.
 - **Remote images** can be allowed once, by sender email address, or by sender domain. Manage saved rules in Reading settings.
 - **Pair a device.** On the new device, choose Other Device. Scan its QR code with a phone already signed in to the same server. Open the link, review the device details, and approve the request.
