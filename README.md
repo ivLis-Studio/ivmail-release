@@ -71,6 +71,12 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
 - **업데이트**할 때는 `.env`와 PostgreSQL 볼륨을 백업하고, 새 릴리즈의 이미지와 `compose.yaml`을 받아 같은 폴더에서 `docker compose up -d --wait`를 실행하세요. 기존 `IVMAIL_ENCRYPTION_KEY`를 유지해야 저장된 메일 계정 정보를 계속 사용할 수 있습니다.
 - 릴리즈의 `SHA256SUMS.txt`에서 파일 해시를 확인할 수 있습니다.
 
+### 메일 읽기와 기기 연결
+
+- **번역**을 실행하면 원본 메일의 표와 서식을 유지한 채 번역된 텍스트가 순서대로 표시됩니다. 서식을 유지하는 번역과 발신 도메인 아이콘에는 ivMail 서버 0.4.2 이상이 필요합니다.
+- **외부 이미지**는 한 번만, 해당 발신 주소, 해당 발신 도메인으로 범위를 정해 허용할 수 있습니다. 저장한 규칙은 읽기 설정에서 수정할 수 있습니다.
+- **다른 기기로 연결**에서 표시된 QR을 같은 서버에 로그인된 폰으로 스캔하면 승인 화면을 열 수 있습니다. 카메라에서 링크 열기를 고른 뒤 기기 정보를 확인하고 승인하세요.
+
 ### 메일 API
 
 서버와 앱을 0.4.1 이상으로 업데이트하고 **설정 → API 키**에서 키를 발급하세요. 키마다 목록 조회, 본문 읽기, 발송 권한을 조합하고, 모든 메일이나 선택한 계정·대화·개별 메일로 범위를 제한할 수 있습니다. 발급한 키는 그 자리에서 한 번만 표시됩니다. 설정에서 권한과 범위를 바꾸거나 키를 폐기할 수 있습니다.
@@ -150,6 +156,12 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
 - **IMAP and SMTP.** Add an account in ivMail using the server information provided by your email service. Some providers require an app password.
 - **Updates.** Back up `.env` and the PostgreSQL volume. Load the new release image, replace `compose.yaml`, then run `docker compose up -d --wait` from the same directory. Keep the existing `IVMAIL_ENCRYPTION_KEY` so the server can continue to read stored mail credentials.
 - Use the release's `SHA256SUMS.txt` to verify downloads.
+
+### Reading mail and pairing a device
+
+- **Translate** keeps the original tables and formatting while replacing translated passages as they finish. Formatted translation and sender-domain icons require ivMail server 0.4.2 or later.
+- **Remote images** can be allowed once, by sender email address, or by sender domain. Manage saved rules in Reading settings.
+- **Pair a device.** On the new device, choose Other Device. Scan its QR code with a phone already signed in to the same server. Open the link, review the device details, and approve the request.
 
 ### Mail API
 
