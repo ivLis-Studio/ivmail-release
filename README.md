@@ -77,6 +77,8 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
 - 0.4.9 이상에서는 열린 메일의 **메일 본문에서 찾기**에서 일치하는 구절로 이동할 수 있습니다. Mac은 `⌘F`, Windows는 `Ctrl+F`로 엽니다. 본문 찾기는 기기 안에서 실행됩니다.
 - 0.4.10 이상에서는 복사한 스크린샷이나 이미지를 새 메일이나 답장에 붙여넣어 첨부할 수 있습니다.
 - 앱과 서버를 0.4.11 이상으로 업데이트하면 **AI → 받은편지함 검토**에서 메일 제목과 정리 제안을 확인할 수 있습니다. **예**를 누르면 해당 메일을 휴지통으로 보내거나 발신자별 라벨에 묶습니다. AI 답변의 메일 제목을 누르면 앱에서 해당 메일을 엽니다.
+- 앱과 서버가 0.4.13 이상이면 **휴지통**에서 메일을 골라 **받은편지함으로 복원**할 수 있습니다.
+- 0.4.14 이상에서는 전에 열어 본 메일을 **오프라인에 저장된 메일**에서 읽을 수 있습니다. 일반 텍스트로 암호화해 기기에 저장하며, 로그아웃하면 저장본을 지웁니다.
 - **번역**을 실행하면 원본 메일의 표와 서식을 유지한 채 번역된 텍스트가 순서대로 표시됩니다. 서식을 유지하는 번역과 발신 도메인 아이콘에는 ivMail 서버 0.4.2 이상이 필요합니다.
 - **외부 이미지**는 한 번만, 해당 발신 주소, 해당 발신 도메인으로 범위를 정해 허용할 수 있습니다. 저장한 규칙은 읽기 설정에서 수정할 수 있습니다.
 - **다른 기기로 연결**에서 표시된 QR을 같은 서버에 로그인된 폰으로 스캔하면 승인 화면을 열 수 있습니다. 카메라에서 링크 열기를 고른 뒤 기기 정보를 확인하고 승인하세요.
@@ -167,6 +169,8 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
 - In 0.4.9 and later, use **Find in Message** to jump between matching phrases in an open email. Press `⌘F` on Mac or `Ctrl+F` on Windows. Find runs on your device.
 - In 0.4.10 and later, paste a copied screenshot or image into a new message or reply to attach it.
 - Update the app and server to 0.4.11 or later to use **AI → Inbox Review**. Read the mail subjects before approving a proposal to move messages to Trash or group them under a sender label. Select a mail title in an AI answer to open the conversation in ivMail.
+- With app and server version 0.4.13 or later, select mail in **Trash** and choose **Restore to Inbox**.
+- In 0.4.14 or later, read previously opened messages in **Saved for Offline**. ivMail encrypts local plaintext copies and removes them when you sign out.
 - **Translate** keeps the original tables and formatting while replacing translated passages as they finish. Formatted translation and sender-domain icons require ivMail server 0.4.2 or later.
 - **Remote images** can be allowed once, by sender email address, or by sender domain. Manage saved rules in Reading settings.
 - **Pair a device.** On the new device, choose Other Device. Scan its QR code with a phone already signed in to the same server. Open the link, review the device details, and approve the request.
