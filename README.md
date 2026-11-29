@@ -26,7 +26,7 @@ xcrun simctl install booted ./ivMail.app
 xcrun simctl launch booted studio.ivlis.ivmail
 ```
 
-Windows와 macOS는 실행 중 새 릴리즈를 확인합니다. Windows 설치판은 관리자 권한 없이 현재 사용자에게 설치되며 Windows 설정에서 제거할 수 있습니다. 이후 릴리즈는 앱 알림에서 다운로드하고 설치할 수 있습니다. macOS가 설치 요건을 충족하면 같은 방식으로 업데이트할 수 있습니다. 미리보기 릴리즈는 다운로드 페이지에서 설치하세요.
+Windows와 macOS는 실행 중 새 릴리즈를 확인합니다. Windows 설치판은 관리자 권한 없이 현재 사용자에게 설치되며 Windows 설정에서 제거할 수 있습니다. 포터블판을 쓰고 있다면 앱을 종료한 뒤 같은 Windows 사용자로 설치하세요. 설치판에서도 기존 로그인과 설정을 그대로 사용합니다. 이후 릴리즈는 앱 알림에서 다운로드하고 설치할 수 있습니다. macOS가 설치 요건을 충족하면 같은 방식으로 업데이트할 수 있습니다. 미리보기 릴리즈는 다운로드 페이지에서 설치하세요.
 
 ### Docker로 서버 설치
 
@@ -113,7 +113,7 @@ xcrun simctl install booted ./ivMail.app
 xcrun simctl launch booted studio.ivlis.ivmail
 ```
 
-Windows and macOS check for new releases while open. The Windows installer runs without administrator privileges and registers ivMail in Installed apps. Start subsequent updates from the in-app notification. macOS can install Developer ID–signed, notarized updates from the notification. Install preview releases from the download page.
+Windows and macOS check for new releases while open. The Windows installer runs without administrator privileges and registers ivMail in Installed apps. To switch from the portable build, quit it and run Setup under the same Windows user. The installed app reuses your existing sign-in and settings. Start subsequent updates from the in-app notification. macOS can install Developer ID–signed, notarized updates from the notification. Install preview releases from the download page.
 
 ### Install the server with Docker
 
