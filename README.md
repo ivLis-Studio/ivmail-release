@@ -13,7 +13,7 @@ ivMail은 여러 기기의 메일을 한 곳에서 동기화하는 네이티브 
 | 플랫폼 | 설치 방법 |
 | --- | --- |
 | macOS 14 이상 | Apple Silicon·Intel용 미리보기 ZIP을 제공합니다. 이번 빌드는 임시 서명 상태이며, Apple 공증이 완료되면 일반 배포용 파일을 제공합니다. |
-| Windows 10 2004 이상 | PC의 시스템 종류에 맞는 x64 또는 ARM64 ZIP을 풀고 해당 폴더에서 `ivMail.exe`를 실행합니다. |
+| Windows 10 2004 이상 | 0.4.3 이상에서는 PC에 맞는 x64 또는 ARM64 `-setup.exe`를 실행합니다. 시작 메뉴에서 ivMail을 열 수 있습니다. 포터블 ZIP을 사용할 때는 압축을 풀고 `ivMail.exe`를 실행하세요. |
 | Android 8 이상 | APK를 다운로드한 앱에서 설치를 엽니다. Android가 요청하면 해당 앱에 앱 설치 권한을 허용합니다. 이전 개발 빌드는 서명 키가 달라 별도 제거가 필요할 수 있습니다. |
 | iPhone·iPad | Apple Silicon Mac의 Xcode용 **시뮬레이터 ZIP**과 재서명용 **미서명 IPA**를 제공합니다. IPA는 사용자가 자신의 Apple 계정으로 재서명해야 하며, 실제 기기 설치는 확인하지 않았습니다. |
 
@@ -26,7 +26,7 @@ xcrun simctl install booted ./ivMail.app
 xcrun simctl launch booted studio.ivlis.ivmail
 ```
 
-Windows와 macOS는 실행 중 새 릴리즈를 확인합니다. Windows는 알림에서 다운로드와 설치를 시작할 수 있습니다. macOS가 설치 요건을 충족하면 같은 방식으로 업데이트할 수 있습니다. 미리보기 릴리즈는 다운로드 페이지에서 설치하세요.
+Windows와 macOS는 실행 중 새 릴리즈를 확인합니다. Windows 설치판은 관리자 권한 없이 현재 사용자에게 설치되며 Windows 설정에서 제거할 수 있습니다. 이후 릴리즈는 앱 알림에서 다운로드하고 설치할 수 있습니다. macOS가 설치 요건을 충족하면 같은 방식으로 업데이트할 수 있습니다. 미리보기 릴리즈는 다운로드 페이지에서 설치하세요.
 
 ### Docker로 서버 설치
 
@@ -73,6 +73,7 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
 
 ### 메일 읽기와 기기 연결
 
+- 0.4.3 이상에서는 검색창에서 정확한 문구, 제목, 발신자, 읽지 않음, 첨부 파일 조건을 조합할 수 있습니다. 예를 들어 `subject:"월간 보고서" has:attachment`를 검색할 수 있습니다.
 - **번역**을 실행하면 원본 메일의 표와 서식을 유지한 채 번역된 텍스트가 순서대로 표시됩니다. 서식을 유지하는 번역과 발신 도메인 아이콘에는 ivMail 서버 0.4.2 이상이 필요합니다.
 - **외부 이미지**는 한 번만, 해당 발신 주소, 해당 발신 도메인으로 범위를 정해 허용할 수 있습니다. 저장한 규칙은 읽기 설정에서 수정할 수 있습니다.
 - **다른 기기로 연결**에서 표시된 QR을 같은 서버에 로그인된 폰으로 스캔하면 승인 화면을 열 수 있습니다. 카메라에서 링크 열기를 고른 뒤 기기 정보를 확인하고 승인하세요.
@@ -99,7 +100,7 @@ Choose a file from the [latest release](https://github.com/ivLis-Studio/ivmail-r
 | Platform | Installation |
 | --- | --- |
 | macOS 14 or later | A preview ZIP is available for Apple Silicon and Intel. The preview has an ad hoc signature. A general distribution build will be available after Apple notarization. |
-| Windows 10 2004 or later | Unzip the x64 or ARM64 build that matches your PC and run `ivMail.exe` from the extracted folder. |
+| Windows 10 2004 or later | For 0.4.3 or later, run the x64 or ARM64 `-setup.exe` that matches your PC and open ivMail from Start. For a portable installation, unzip the ZIP and run `ivMail.exe`. |
 | Android 8 or later | Open the APK from the app that downloaded it. If Android prompts you, allow that app to install it. Existing development builds may need to be removed first if they use a different signing key. |
 | iPhone and iPad | The release includes a **Simulator ZIP** for Xcode on Apple Silicon and an **unsigned IPA** for re-signing with your own Apple account. Installation on a physical device is unverified. |
 
@@ -112,7 +113,7 @@ xcrun simctl install booted ./ivMail.app
 xcrun simctl launch booted studio.ivlis.ivmail
 ```
 
-Windows and macOS check for new releases while open. On Windows, you can start the update from the in-app notification. macOS can install Developer ID–signed, notarized updates from the notification. Install preview releases from the download page.
+Windows and macOS check for new releases while open. The Windows installer runs without administrator privileges and registers ivMail in Installed apps. Start subsequent updates from the in-app notification. macOS can install Developer ID–signed, notarized updates from the notification. Install preview releases from the download page.
 
 ### Install the server with Docker
 
@@ -159,6 +160,7 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
 
 ### Reading mail and pairing a device
 
+- In 0.4.3 and later, combine exact phrases, subject, sender, unread and attachment filters. For example, `subject:"monthly report" has:attachment`.
 - **Translate** keeps the original tables and formatting while replacing translated passages as they finish. Formatted translation and sender-domain icons require ivMail server 0.4.2 or later.
 - **Remote images** can be allowed once, by sender email address, or by sender domain. Manage saved rules in Reading settings.
 - **Pair a device.** On the new device, choose Other Device. Scan its QR code with a phone already signed in to the same server. Open the link, review the device details, and approve the request.
