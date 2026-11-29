@@ -15,7 +15,9 @@ ivMail은 여러 기기의 메일을 한 곳에서 동기화하는 네이티브 
 | macOS 14 이상 | macOS ZIP을 풀고 `ivMail.app`을 응용 프로그램 폴더로 옮깁니다. Apple Silicon과 Intel을 지원합니다. 서명과 공증 상태는 릴리즈 설명을 확인하세요. |
 | Windows 10 2004 이상 | PC의 시스템 종류에 맞는 x64 또는 ARM64 ZIP을 풀고 해당 폴더에서 `ivMail.exe`를 실행합니다. |
 | Android 8 이상 | APK를 다운로드한 앱에서 설치를 엽니다. Android가 요청하면 해당 앱에 앱 설치 권한을 허용합니다. 이전 개발 빌드는 서명 키가 달라 별도 제거가 필요할 수 있습니다. |
-| iPhone·iPad | 이번 릴리즈에는 Apple Silicon Mac의 Xcode용 **iOS 시뮬레이터 빌드**를 제공합니다. 실기기 설치용 IPA는 추후 배포됩니다. |
+| iPhone·iPad | Apple Silicon Mac의 Xcode용 **시뮬레이터 ZIP**과 재서명용 **미서명 IPA**를 제공합니다. IPA는 사용자가 자신의 Apple 계정으로 재서명해야 하며, 실제 기기 설치는 확인하지 않았습니다. |
+
+미서명 IPA를 쓰려면 SideStore처럼 본인의 Apple 계정으로 앱을 재서명할 수 있는 도구가 필요합니다. [SideStore 안내](https://docs.sidestore.io/docs/faq.html#what-is-sidestore)
 
 시뮬레이터 빌드를 쓰려면 ZIP을 풀고 Xcode에서 iOS 17 이상 시뮬레이터를 부팅하세요. 그런 다음 ZIP을 푼 폴더에서 아래 명령을 실행합니다.
 
@@ -80,7 +82,9 @@ Choose a file from the [latest release](https://github.com/ivLis-Studio/ivmail-r
 | macOS 14 or later | Unzip the macOS download and move `ivMail.app` to Applications. Both Apple Silicon and Intel are supported. See the release notes for signing and notarization status. |
 | Windows 10 2004 or later | Unzip the x64 or ARM64 build that matches your PC and run `ivMail.exe` from the extracted folder. |
 | Android 8 or later | Open the APK from the app that downloaded it. If Android prompts you, allow that app to install it. Existing development builds may need to be removed first if they use a different signing key. |
-| iPhone and iPad | This release includes an **iOS Simulator build** for Xcode on Apple Silicon. An IPA for physical devices is pending. |
+| iPhone and iPad | The release includes a **Simulator ZIP** for Xcode on Apple Silicon and an **unsigned IPA** for re-signing with your own Apple account. Installation on a physical device is unverified. |
+
+An app such as SideStore can re-sign an unsigned IPA with your Apple account. [SideStore documentation](https://docs.sidestore.io/docs/faq.html#what-is-sidestore)
 
 To use the simulator build, unzip it and boot an iOS 17 or later simulator in Xcode. Run these commands from the extracted folder.
 
