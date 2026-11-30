@@ -118,6 +118,14 @@ curl -fsS -H "Authorization: Bearer ${IVMAIL_API_KEY:?Set IVMAIL_API_KEY}" \
 
 기본 주소는 `https://mail.example.com/api/v1`입니다. 개별 메일 범위의 키는 `/mail/messages`에서 선택한 메일을 조회합니다. 선택한 대화 또는 개별 메일로 범위를 제한한 발송 키는 해당 메일에 답장할 수 있습니다. [전체 요청 경로와 발송 예시](#mail-api)
 
+### AI 에이전트(MCP)와 웹훅
+
+서버와 앱을 0.4.19 이상으로 업데이트하면 Claude, ChatGPT, Codex 같은 MCP 클라이언트가 API 키로 메일을 읽고 초안을 쓸 수 있습니다. MCP 주소는 `https://mail.example.com/api/v1/mcp`이고 Streamable HTTP 방식입니다. 요청 헤더에 `Authorization: Bearer <API 키>`를 넣으세요. 키에 준 권한과 메일 범위가 MCP 도구에도 똑같이 적용됩니다.
+
+- 쓸 수 있는 도구는 `search_mail`, `list_conversations`, `list_messages`, `read_conversation`, `read_message`, `create_draft`, `request_send`입니다.
+- `request_send`로 보내려는 메일은 바로 나가지 않습니다. 앱의 **발송 승인** 목록이나 알림에서 승인해야 보내고, 24시간 안에 승인하지 않으면 만료됩니다.
+- 웹 클라이언트의 **설정 → API 키 → 웹훅 관리**에서 HTTPS 주소와 받을 이벤트를 고르면 n8n 같은 자동화 도구로 이벤트가 전송됩니다. 만들 때 한 번만 표시되는 비밀키로 `X-IvMail-Signature` 헤더를 검증하세요. 서명은 `X-IvMail-Timestamp` 값, 점(.), 요청 본문을 이어 붙인 바이트의 HMAC-SHA256이며 `sha256=` 뒤에 16진수로 붙습니다. 실패한 전송은 최대 6번까지 다시 시도합니다.
+
 ## English
 
 ivMail is a native email client that syncs your mail across devices. You can run the sync server on your own machine.
@@ -253,3 +261,11 @@ Conversation endpoints are unavailable with individual-message scope. Use the me
 ```
 
 With a key scoped to selected conversations or messages, send a reply with `id`, `reply_to_message_id` and `text` or `html`. The server derives the account, recipient and subject. An accepted send returns `202` with the queued operation. Use its ID to check delivery status.
+
+### AI agents (MCP) and webhooks
+
+With the server and apps on 0.4.19 or later, MCP clients such as Claude, ChatGPT and Codex can read mail and write drafts with an API key. The MCP address is `https://mail.example.com/api/v1/mcp` over Streamable HTTP. Send `Authorization: Bearer <API key>` with each request. The key's permissions and mail scope apply to the MCP tools as well.
+
+- The tools are `search_mail`, `list_conversations`, `list_messages`, `read_conversation`, `read_message`, `create_draft` and `request_send`.
+- Mail requested with `request_send` does not go out right away. Approve it from **Send Approvals** or the notification in the app. Requests expire after 24 hours.
+- In the web client, open **Settings → API Keys → Manage Webhooks** and choose an HTTPS address and the events to send to automation tools such as n8n. Verify the `X-IvMail-Signature` header with the secret shown once at creation. The signature is the HMAC-SHA256 of the `X-IvMail-Timestamp` value, a dot and the request body, written as hexadecimal after `sha256=`. Failed deliveries are retried up to six times.
