@@ -6,6 +6,15 @@
 
 ivMail은 여러 기기의 메일을 한 곳에서 동기화하는 네이티브 메일 앱입니다. 앱에서 사용할 서버를 직접 운영할 수 있습니다.
 
+### 주요 기능
+
+- **내 서버가 계속 일합니다**: 모든 기기가 꺼져 있어도 서버가 규칙, 예약 발송, 수신 메일 번역, 후속 확인, 인증 코드 메일 정리를 처리하고 아침에 한 일을 보고합니다.
+- **모든 기기가 같은 상태**: 지금 쓰는 기기에서만 알림이 울리고, 한 기기에서 처리한 메일의 알림은 다른 기기에서도 사라집니다. 쓰던 메일은 다른 기기에서 커서 위치부터 이어 씁니다.
+- **AI**: 요약, 답장 초안, 번역, 받은편지함 정리, 메일 질문을 서버의 AI가 처리하고, 다른 기기에서 진행 중인 AI 작업도 바로 보입니다. 답장할 메일을 한 화면에서 AI 초안으로 처리합니다.
+- **한국 메일 환경**: 조사가 붙어도 찾는 본문·첨부 검색, HWP·HWPX·PDF 미리보기, 택배·결제·여행 카드, 영수증 CSV, 기관·은행 사칭 경고를 지원합니다.
+- **AI 에이전트와 자동화**: 권한과 범위를 정한 API 키로 MCP 클라이언트가 메일을 읽고 초안을 쓰며, 발송은 기기에서 승인해야 나갑니다. 웹훅으로 자동화 도구와 연결합니다.
+- **함께 쓰기**: 같은 서버 사용자와 대화를 공유하고 메모와 담당자를 정합니다.
+
 ### 앱 다운로드
 
 [최신 릴리즈](https://github.com/ivLis-Studio/ivmail-release/releases/latest)에서 기기에 맞는 파일을 받으세요.
@@ -129,6 +138,15 @@ curl -fsS -H "Authorization: Bearer ${IVMAIL_API_KEY:?Set IVMAIL_API_KEY}" \
 ## English
 
 ivMail is a native email client that syncs your mail across devices. You can run the sync server on your own machine.
+
+### Features
+
+- **Your server keeps working**: With every device off, the server runs rules, scheduled sends, incoming mail translation, follow-up checks and verification-code clean-up, and reports what it did in the morning.
+- **Every device in the same state**: Alerts ring only on the device you are using, and mail handled on one device clears its alerts everywhere. Continue a draft on another device from the same cursor position.
+- **AI**: The server's AI summarizes, drafts replies, translates, tidies the inbox and answers questions about your mail, and AI work running on another device shows up right away. Work through mail that needs a reply on one screen with AI drafts.
+- **Korean mail**: Body and attachment search that matches Korean words with particles, HWP, HWPX and PDF previews, delivery, payment and travel cards, receipt CSV export and warnings about impersonated institutions and banks.
+- **AI agents and automation**: MCP clients read mail and write drafts with API keys limited by permission and scope, and sending needs approval on a device. Webhooks connect ivMail to automation tools.
+- **Working together**: Share conversations with people on the same server, with notes and a responsible person.
 
 ### Download the app
 
