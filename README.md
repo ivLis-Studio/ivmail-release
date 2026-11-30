@@ -71,6 +71,30 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
 - **업데이트**할 때는 `.env`와 PostgreSQL 볼륨을 백업하고, 새 릴리즈의 이미지와 `compose.yaml`을 받아 같은 폴더에서 `docker compose up -d --wait`를 실행하세요. 기존 `IVMAIL_ENCRYPTION_KEY`를 유지해야 저장된 메일 계정 정보를 계속 사용할 수 있습니다.
 - 릴리즈의 `SHA256SUMS.txt`에서 파일 해시를 확인할 수 있습니다.
 
+### 서버 관리와 보안
+
+- **첫 관리자 설정 링크**: 0.4.18 이상 서버는 처음 시작할 때 일회용 설정 링크를 로그에 남깁니다. `docker compose logs server`에서 링크를 찾아 브라우저로 열면 설정 토큰을 입력하지 않고 첫 관리자를 만들 수 있습니다. 앱에서는 기존처럼 `.env`의 `IVMAIL_SETUP_TOKEN`을 입력해도 됩니다.
+- **백업**: 아래 명령은 데이터베이스와 서버 설정을 한 파일로 저장합니다. 백업 파일에는 메일과 개인정보가 들어 있으니 접근을 제한하세요. 복원하려면 같은 `IVMAIL_ENCRYPTION_KEY`가 필요하므로 키는 백업 파일과 다른 곳에 보관하세요. 서버 관리의 **개요**에서 키의 SHA-256 지문을 확인할 수 있습니다.
+
+  ```sh
+  umask 077
+  docker compose exec -T server ivmail backup > ivmail.backup
+  ```
+
+- **복원**: 서버를 멈추고 데이터베이스만 실행한 뒤 복원합니다. 복원하면 대상 데이터베이스의 기존 데이터가 바뀝니다. 서버를 다시 시작하면 필요한 마이그레이션이 적용됩니다.
+
+  ```sh
+  docker compose stop server
+  docker compose up -d --wait db
+  docker compose run --rm -T --no-deps server restore --replace < ivmail.backup
+  docker compose up -d --wait server
+  ```
+
+- **2단계 인증과 패스키**: 웹 클라이언트의 **설정**에서 인증 앱 2단계 인증과 패스키를 등록할 수 있습니다. 복구 코드는 등록할 때 한 번만 표시됩니다. 앱의 비밀번호 로그인은 아직 2단계 인증 코드를 묻지 않으므로, 2단계 인증을 켠 뒤에는 이미 연결된 기기의 연결 코드나 QR로 새 기기를 추가하세요.
+- **푸시 알림**: 웹 푸시 키는 서버가 자동으로 만듭니다. iOS·Mac 앱으로 푸시를 받으려면 직접 서명한 앱의 번들 ID와 Apple Developer에서 만든 APNs 인증 키(.p8), 키 ID, 팀 ID를 서버 관리의 **푸시 알림**에 입력하세요.
+- **Gmail 즉시 알림(선택)**: Gmail 변경을 바로 받으려면 Google Cloud에서 Pub/Sub 주제를 만들고 `gmail-api-push@system.gserviceaccount.com`에 게시자 권한을 주세요. 서버 관리의 **연동 → Gmail 푸시**에 표시되는 HTTPS 주소로 인증된 푸시 구독을 만든 뒤 주제, 구독, 서비스 계정을 저장합니다. 설정하지 않아도 주기적 동기화는 계속 동작합니다.
+- **새 버전과 AI 사용량**: 서버 관리의 **개요**에 새 서버 버전이 표시됩니다. 사용자·기능별 AI 사용량을 볼 수 있고, 자동 번역 같은 자동 AI 작업의 한도를 직접 요청한 AI 한도와 따로 정할 수 있습니다.
+
 ### 메일 읽기와 기기 연결
 
 - 0.4.3 이상에서는 검색창에서 정확한 문구, 제목, 발신자, 읽지 않음, 첨부 파일 조건을 조합할 수 있습니다. 예를 들어 `subject:"월간 보고서" has:attachment`를 검색할 수 있습니다.
@@ -162,6 +186,30 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
 - **IMAP and SMTP.** Add an account in ivMail using the server information provided by your email service. Some providers require an app password.
 - **Updates.** Back up `.env` and the PostgreSQL volume. Load the new release image, replace `compose.yaml`, then run `docker compose up -d --wait` from the same directory. Keep the existing `IVMAIL_ENCRYPTION_KEY` so the server can continue to read stored mail credentials.
 - Use the release's `SHA256SUMS.txt` to verify downloads.
+
+### Server administration and security
+
+- **First administrator setup link.** On first start, servers running 0.4.18 or later write a one-time setup link to the log. Find it with `docker compose logs server` and open it in a browser to create the first administrator without typing the setup token. Apps still accept `IVMAIL_SETUP_TOKEN` from `.env`.
+- **Backup.** The command below saves the database and server settings to one file. The backup contains mail and personal data, so restrict access to it. A restore needs the same `IVMAIL_ENCRYPTION_KEY`, so store the key separately from the backup. The server administration **Overview** shows the key's SHA-256 fingerprint.
+
+  ```sh
+  umask 077
+  docker compose exec -T server ivmail backup > ivmail.backup
+  ```
+
+- **Restore.** Stop the server, start only the database, then restore. Restoring replaces existing data in the target database. The server applies any required migrations when it starts again.
+
+  ```sh
+  docker compose stop server
+  docker compose up -d --wait db
+  docker compose run --rm -T --no-deps server restore --replace < ivmail.backup
+  docker compose up -d --wait server
+  ```
+
+- **Two-factor authentication and passkeys.** Set up an authenticator app and passkeys in the web client's **Settings**. Recovery codes appear only once, during setup. Password sign-in in the apps does not ask for a two-factor code yet, so after you turn it on, add new devices with a pairing code or QR code from a device that is already connected.
+- **Push notifications.** The server creates its Web Push keys automatically. For push on the iOS and Mac apps, enter your own signed app's bundle ID and an APNs authentication key (.p8), key ID and team ID from Apple Developer in server administration under **Push Notifications**.
+- **Instant Gmail updates (optional).** Create a Pub/Sub topic in Google Cloud and give `gmail-api-push@system.gserviceaccount.com` publisher access. Create an authenticated push subscription to the HTTPS address shown in server administration under **Integrations → Gmail Push**, then save the topic, subscription and service account. Periodic sync keeps working without this setup.
+- **New versions and AI usage.** The server administration **Overview** announces new server versions. You can review AI usage by user and feature and give automatic AI work such as automatic translation its own limit, separate from AI requests users make themselves.
 
 ### Reading mail and pairing a device
 
