@@ -101,6 +101,7 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
 
 - **2단계 인증과 패스키**: 웹 클라이언트의 **설정**에서 인증 앱 2단계 인증과 패스키를 등록할 수 있습니다. 복구 코드는 등록할 때 한 번만 표시됩니다. 앱의 비밀번호 로그인은 아직 2단계 인증 코드를 묻지 않으므로, 2단계 인증을 켠 뒤에는 이미 연결된 기기의 연결 코드나 QR로 새 기기를 추가하세요.
 - **푸시 알림**: 웹 푸시 키는 서버가 자동으로 만듭니다. iOS·Mac 앱으로 푸시를 받으려면 직접 서명한 앱의 번들 ID와 Apple Developer에서 만든 APNs 인증 키(.p8), 키 ID, 팀 ID를 서버 관리의 **푸시 알림**에 입력하세요.
+- **Android 알림**: 폰에 ntfy 같은 UnifiedPush 앱이 있으면 그 앱으로 푸시를 받습니다. 없으면 ivMail이 서버와 실시간 연결을 유지해 바로 알리고, 그동안 상단에 상시 알림이 표시됩니다. 앱 설정 → 일반 → 알림에서 지금 쓰는 방식과 배터리 최적화 제외 버튼을 볼 수 있습니다.
 - **Gmail 즉시 알림(선택)**: Gmail 변경을 바로 받으려면 Google Cloud에서 Pub/Sub 주제를 만들고 `gmail-api-push@system.gserviceaccount.com`에 게시자 권한을 주세요. 서버 관리의 **연동 → Gmail 푸시**에 표시되는 HTTPS 주소로 인증된 푸시 구독을 만든 뒤 주제, 구독, 서비스 계정을 저장합니다. 설정하지 않아도 주기적 동기화는 계속 동작합니다.
 - **새 버전과 AI 사용량**: 서버 관리의 **개요**에 새 서버 버전이 표시됩니다. 사용자·기능별 AI 사용량을 볼 수 있고, 자동 번역 같은 자동 AI 작업의 한도를 직접 요청한 AI 한도와 따로 정할 수 있습니다.
 
@@ -234,6 +235,7 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
 
 - **Two-factor authentication and passkeys.** Set up an authenticator app and passkeys in the web client's **Settings**. Recovery codes appear only once, during setup. Password sign-in in the apps does not ask for a two-factor code yet, so after you turn it on, add new devices with a pairing code or QR code from a device that is already connected.
 - **Push notifications.** The server creates its Web Push keys automatically. For push on the iOS and Mac apps, enter your own signed app's bundle ID and an APNs authentication key (.p8), key ID and team ID from Apple Developer in server administration under **Push Notifications**.
+- **Android notifications.** With a UnifiedPush app such as ntfy on the phone, ivMail receives push through it. Without one, ivMail keeps a live connection to the server and shows a persistent notification while it runs. Settings → General → Notifications shows the current method and a button to exclude ivMail from battery optimization.
 - **Instant Gmail updates (optional).** Create a Pub/Sub topic in Google Cloud and give `gmail-api-push@system.gserviceaccount.com` publisher access. Create an authenticated push subscription to the HTTPS address shown in server administration under **Integrations → Gmail Push**, then save the topic, subscription and service account. Periodic sync keeps working without this setup.
 - **New versions and AI usage.** The server administration **Overview** announces new server versions. You can review AI usage by user and feature and give automatic AI work such as automatic translation its own limit, separate from AI requests users make themselves.
 
