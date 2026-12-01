@@ -65,7 +65,7 @@ Linux 서버에 Docker Engine, Docker Compose v2, OpenSSL이 필요합니다. �
    )
    ```
 
-4. 다른 기기에서 접속하려면 `.env`의 `IVMAIL_PUBLIC_URL`을 실제 HTTPS 주소(예: `https://mail.example.com`)로 바꿉니다. HTTPS 리버스 프록시 또는 Cloudflare Tunnel의 원본을 `http://127.0.0.1:8080`으로 연결하세요. 서버는 기본적으로 이 로컬 주소에서만 수신합니다. PostgreSQL 포트는 호스트에 공개되지 않습니다. 프록시에서는 `/api/v1/events/stream`의 응답 버퍼링을 끄세요.
+4. 다른 기기에서 접속하려면 `.env`의 `IVMAIL_PUBLIC_URL`을 실제 HTTPS 주소(예: `https://mail.example.com`)로 바꿉니다. HTTPS 리버스 프록시 또는 Cloudflare Tunnel의 원본을 `http://127.0.0.1:8080`으로 연결하세요. 서버는 기본적으로 이 로컬 주소에서만 수신합니다. PostgreSQL 포트는 호스트에 공개되지 않습니다. 프록시에서는 `/api/v1/events/stream`의 응답 버퍼링을 끄세요. 로그인 시도 제한은 프록시가 `X-Forwarded-For` 끝에 추가한 방문자 주소마다 적용됩니다. Caddy와 Cloudflare Tunnel은 이 헤더를 기본으로 보내고, Nginx는 `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`가 필요합니다.
 5. 서버를 시작하고 상태를 확인합니다.
 
    ```sh
@@ -201,7 +201,7 @@ Install Docker Engine, Docker Compose v2, and OpenSSL on your Linux server. The 
    )
    ```
 
-4. For access from other devices, set `IVMAIL_PUBLIC_URL` in `.env` to your HTTPS address, such as `https://mail.example.com`. Point your HTTPS reverse proxy or Cloudflare Tunnel to `http://127.0.0.1:8080`. The server binds to loopback by default. Docker keeps PostgreSQL on its internal network. If your proxy buffers responses, disable buffering for `/api/v1/events/stream`.
+4. For access from other devices, set `IVMAIL_PUBLIC_URL` in `.env` to your HTTPS address, such as `https://mail.example.com`. Point your HTTPS reverse proxy or Cloudflare Tunnel to `http://127.0.0.1:8080`. The server binds to loopback by default. Docker keeps PostgreSQL on its internal network. If your proxy buffers responses, disable buffering for `/api/v1/events/stream`. Sign-in attempt limits apply per visitor address that the proxy appends to `X-Forwarded-For`. Caddy and Cloudflare Tunnel send this header by default, and Nginx needs `proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;`.
 5. Start the service and check its health.
 
    ```sh
