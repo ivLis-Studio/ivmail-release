@@ -26,7 +26,7 @@ ivMail은 여러 기기의 메일을 한 곳에서 동기화하는 네이티브 
 | Android 8 이상 | APK를 다운로드한 앱에서 설치를 엽니다. Android가 요청하면 해당 앱에 앱 설치 권한을 허용합니다. 이전 개발 빌드는 서명 키가 달라 별도 제거가 필요할 수 있습니다. |
 | iPhone·iPad | Apple Silicon Mac의 Xcode용 **시뮬레이터 ZIP**과 재서명용 **미서명 IPA**를 제공합니다. IPA는 사용자가 자신의 Apple 계정으로 재서명해야 하며, 실제 기기 설치는 확인하지 않았습니다. |
 
-최신 릴리즈에 macOS나 iOS 파일이 없으면 [0.4.45 릴리즈](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.45)의 파일을 사용하세요. 최신 릴리즈에 Android APK가 없으면 [서명된 0.4.43 APK](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.43)를 사용하세요.
+최신 릴리즈에 macOS나 iOS 파일이 없으면 [0.4.46 릴리즈](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.46)의 파일을 사용하세요. 최신 릴리즈에 Android APK가 없으면 [서명된 0.4.43 APK](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.43)를 사용하세요.
 
 미서명 IPA를 쓰려면 SideStore처럼 본인의 Apple 계정으로 앱을 재서명할 수 있는 도구가 필요합니다. [SideStore 안내](https://docs.sidestore.io/docs/faq.html#what-is-sidestore)
 
@@ -162,7 +162,7 @@ Choose a file from the [latest release](https://github.com/ivLis-Studio/ivmail-r
 | Android 8 or later | Open the APK from the app that downloaded it. If Android prompts you, allow that app to install it. Existing development builds may need to be removed first if they use a different signing key. |
 | iPhone and iPad | The release includes a **Simulator ZIP** for Xcode on Apple Silicon and an **unsigned IPA** for re-signing with your own Apple account. Installation on a physical device is unverified. |
 
-If the latest release has no macOS or iOS files, use the files from the [0.4.45 release](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.45). If the latest release has no Android APK, use the [signed 0.4.43 APK](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.43).
+If the latest release has no macOS or iOS files, use the files from the [0.4.46 release](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.46). If the latest release has no Android APK, use the [signed 0.4.43 APK](https://github.com/ivLis-Studio/ivmail-release/releases/tag/v0.4.43).
 
 An app such as SideStore can re-sign an unsigned IPA with your Apple account. [SideStore documentation](https://docs.sidestore.io/docs/faq.html#what-is-sidestore)
 
